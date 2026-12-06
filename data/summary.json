@@ -1,411 +1,403 @@
 {
-  "total_session_files": 728,
+  "total_session_files": 730,
+  "generated_at": "2026-12-06T23:06:29.915639+08:00",
+  "guard_cutoff_cst": "2026-12-06T11:10:00+08:00",
   "full_corpus": {
     "languages": {
       "python": {
-        "sessions": 5,
-        "calls": 1323,
-        "avg_code_len": 1256.8,
-        "total_errors": 73,
-        "total_error_rate": 0.055178,
-        "intrinsic_errors": 72,
-        "intrinsic_error_rate": 0.054422,
-        "intrinsic_wilson_95_ci": [
-          0.043438,
-          0.067986
+        "sessions": 7,
+        "calls": 2981,
+        "total_errors": 141,
+        "total_error_rate": 0.0473,
+        "total_error_ci_95": [
+          0.040245,
+          0.05552
         ],
+        "intrinsic_errors": 32,
+        "intrinsic_error_rate": 0.010735,
+        "intrinsic_error_ci_95": [
+          0.007614,
+          0.015114
+        ],
+        "external_errors": 109,
+        "inline_bash_calls": 1815,
+        "inline_bash_raw_syntax_errors": 0,
+        "inline_bash_real_syntax_errors": 0,
+        "inline_bash_real_syntax_rate": 0.0,
         "categories": {
-          "runtime_other_exc": 68,
-          "runtime_type_attr_key": 3,
-          "external_or_assertion": 1,
-          "js_in_py": 1
-        },
-        "inline_bash_calls": 37,
-        "inline_bash_syntax_errors": 0,
-        "inline_bash_syntax_error_rate": 0.0,
-        "top_signatures": {
-          "runtime_other_exc": [
-            {
-              "sig": "{'<STR>': '<STR>', '<STR>': '<STR>'}",
-              "count": 63
-            },
-            {
-              "sig": "Traceback (most recent call last):",
-              "count": 1
-            },
-            {
-              "sig": "199:## T46 11-17 23:<N>-11-17 23:<N> tools=46",
-              "count": 1
-            },
-            {
-              "sig": "{",
-              "count": 1
-            },
-            {
-              "sig": "no sqlite3",
-              "count": 1
-            }
-          ],
-          "runtime_type_attr_key": [
-            {
-              "sig": "总计 36",
-              "count": 1
-            },
-            {
-              "sig": "window undefined",
-              "count": 1
-            },
-            {
-              "sig": "SRV: {\"<STR>\":true,\"<STR>\":\"<STR>\"}",
-              "count": 1
-            }
-          ],
-          "js_in_py": [
-            {
-              "sig": "\"<STR>\": \"<STR>\",",
-              "count": 1
-            }
-          ]
+          "assertion_or_env": 30,
+          "external_tool_error": 52,
+          "pure_syntax": 18,
+          "runtime_other_exc": 4,
+          "runtime_type_attr_key": 7,
+          "timeout_or_limit": 27,
+          "undef_name_ref": 3
         }
       },
       "typescript": {
         "sessions": 273,
-        "calls": 38676,
-        "avg_code_len": 1037.3,
-        "total_errors": 2403,
-        "total_error_rate": 0.062132,
-        "intrinsic_errors": 2344,
-        "intrinsic_error_rate": 0.060606,
-        "intrinsic_wilson_95_ci": [
-          0.058271,
-          0.063028
+        "calls": 38674,
+        "total_errors": 1644,
+        "total_error_rate": 0.042509,
+        "total_error_ci_95": [
+          0.040544,
+          0.044566
         ],
+        "intrinsic_errors": 858,
+        "intrinsic_error_rate": 0.022185,
+        "intrinsic_error_ci_95": [
+          0.020764,
+          0.023702
+        ],
+        "external_errors": 786,
+        "inline_bash_calls": 28441,
+        "inline_bash_raw_syntax_errors": 0,
+        "inline_bash_real_syntax_errors": 0,
+        "inline_bash_real_syntax_rate": 0.0,
         "categories": {
-          "runtime_other_exc": 1998,
-          "external_or_assertion": 59,
-          "pure_syntax": 108,
-          "runtime_type_attr_key": 181,
-          "undef_name_ref": 55,
-          "redeclare_const_let": 2
-        },
-        "inline_bash_calls": 887,
-        "inline_bash_syntax_errors": 0,
-        "inline_bash_syntax_error_rate": 0.0,
-        "top_signatures": {
-          "runtime_other_exc": [
-            {
-              "sig": "{'<STR>': '<STR>', '<STR>': '<STR>'}",
-              "count": 1644
-            },
-            {
-              "sig": "Traceback (most recent call last):",
-              "count": 115
-            },
-            {
-              "sig": "exit=0",
-              "count": 16
-            },
-            {
-              "sig": "<PATH>",
-              "count": 9
-            },
-            {
-              "sig": "exit=1",
-              "count": 5
-            }
-          ],
-          "pure_syntax": [
-            {
-              "sig": "File \"<STR>\", line <N>",
-              "count": 30
-            },
-            {
-              "sig": "(node:<N>) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.",
-              "count": 4
-            },
-            {
-              "sig": "[eval]:<N>",
-              "count": 3
-            },
-            {
-              "sig": "<PATH>",
-              "count": 2
-            },
-            {
-              "sig": "bash: 行 1: {mod}: 未找到命令",
-              "count": 2
-            }
-          ],
-          "runtime_type_attr_key": [
-            {
-              "sig": "Traceback (most recent call last):",
-              "count": 30
-            },
-            {
-              "sig": ")",
-              "count": 6
-            },
-            {
-              "sig": "~~~~~~~~~~~^^",
-              "count": 4
-            },
-            {
-              "sig": "File \"<STR>\", line <N>, in wrap_api_call",
-              "count": 4
-            },
-            {
-              "sig": "File \"<STR>\", line <N>, in send",
-              "count": 4
-            }
-          ],
-          "undef_name_ref": [
-            {
-              "sig": "Traceback (most recent call last):",
-              "count": 16
-            },
-            {
-              "sig": "File \"<STR>\", line <N>, in evaluate",
-              "count": 2
-            },
-            {
-              "sig": "[boot] merged globals: 299",
-              "count": 2
-            },
-            {
-              "sig": "{\"<STR>\":false,\"<STR>\":\"<STR>\",\"<STR>\":\"<STR>\",\"<STR>\":[\"<STR>\",\"<STR>\",\"<STR>\"],\"<STR>\":[],\"<STR>\":[],\"<STR>\":[],\"<STR>\":[{\"<STR>\":<N>,\"<STR>\":\"<STR>\",\"<STR>\":",
-              "count": 1
-            },
-            {
-              "sig": "radar already running (pid 186791)",
-              "count": 1
-            }
-          ],
-          "redeclare_const_let": [
-            {
-              "sig": "(node:<N>) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.",
-              "count": 1
-            },
-            {
-              "sig": "file://<PATH>:<N>",
-              "count": 1
-            }
-          ]
+          "external_tool_error": 467,
+          "pure_syntax": 72,
+          "redeclare_const_let": 372,
+          "runtime_other_exc": 297,
+          "runtime_type_attr_key": 74,
+          "timeout_or_limit": 319,
+          "undef_name_ref": 43
         }
-      }
-    },
-    "tests": {
-      "intrinsic_error_rate": {
-        "z": -0.9285,
-        "p_value": 0.35316,
-        "relative_risk": 0.898
-      },
-      "inline_bash_syntax_error_rate": {
-        "z": 0.0,
-        "p_value": 1.0,
-        "relative_risk": Infinity
       }
     }
   },
-  "recent_80_sessions": {
-    "languages": {
-      "python": {
-        "sessions": 5,
-        "calls": 1329,
-        "avg_code_len": 1254.7,
-        "total_errors": 73,
-        "total_error_rate": 0.054929,
-        "intrinsic_errors": 72,
-        "intrinsic_error_rate": 0.054176,
-        "intrinsic_wilson_95_ci": [
-          0.043241,
-          0.067681
-        ],
-        "categories": {
-          "runtime_other_exc": 68,
-          "runtime_type_attr_key": 3,
-          "external_or_assertion": 1,
-          "js_in_py": 1
-        },
-        "inline_bash_calls": 39,
-        "inline_bash_syntax_errors": 0,
-        "inline_bash_syntax_error_rate": 0.0,
-        "top_signatures": {
-          "runtime_other_exc": [
-            {
-              "sig": "{'<STR>': '<STR>', '<STR>': '<STR>'}",
-              "count": 63
-            },
-            {
-              "sig": "Traceback (most recent call last):",
-              "count": 1
-            },
-            {
-              "sig": "199:## T46 11-17 23:<N>-11-17 23:<N> tools=46",
-              "count": 1
-            },
-            {
-              "sig": "{",
-              "count": 1
-            },
-            {
-              "sig": "no sqlite3",
-              "count": 1
-            }
-          ],
-          "runtime_type_attr_key": [
-            {
-              "sig": "总计 36",
-              "count": 1
-            },
-            {
-              "sig": "window undefined",
-              "count": 1
-            },
-            {
-              "sig": "SRV: {\"<STR>\":true,\"<STR>\":\"<STR>\"}",
-              "count": 1
-            }
-          ],
-          "js_in_py": [
-            {
-              "sig": "\"<STR>\": \"<STR>\",",
-              "count": 1
-            }
-          ]
-        }
-      },
-      "typescript": {
-        "sessions": 71,
-        "calls": 16934,
-        "avg_code_len": 988.1,
-        "total_errors": 976,
-        "total_error_rate": 0.057636,
-        "intrinsic_errors": 958,
-        "intrinsic_error_rate": 0.056573,
-        "intrinsic_wilson_95_ci": [
-          0.053193,
-          0.060154
-        ],
-        "categories": {
-          "runtime_other_exc": 808,
-          "external_or_assertion": 18,
-          "pure_syntax": 42,
-          "runtime_type_attr_key": 82,
-          "undef_name_ref": 25,
-          "redeclare_const_let": 1
-        },
-        "inline_bash_calls": 269,
-        "inline_bash_syntax_errors": 0,
-        "inline_bash_syntax_error_rate": 0.0,
-        "top_signatures": {
-          "runtime_other_exc": [
-            {
-              "sig": "{'<STR>': '<STR>', '<STR>': '<STR>'}",
-              "count": 639
-            },
-            {
-              "sig": "Traceback (most recent call last):",
-              "count": 59
-            },
-            {
-              "sig": "exit=0",
-              "count": 5
-            },
-            {
-              "sig": "<PATH>",
-              "count": 4
-            },
-            {
-              "sig": "exit 0",
-              "count": 3
-            }
-          ],
-          "pure_syntax": [
-            {
-              "sig": "File \"<STR>\", line <N>",
-              "count": 10
-            },
-            {
-              "sig": "playwright._impl._errors.Error: Page.evaluate: SyntaxError: Unexpected token '<STR>'",
-              "count": 1
-            },
-            {
-              "sig": "rm-safe: 移入 <PATH> （1 项）",
-              "count": 1
-            },
-            {
-              "sig": "{\"<STR>\":false,\"<STR>\":\"<STR>\",\"<STR>\":\"<STR>\",\"<STR>\":[\"<STR>\",\"<STR>\",\"<STR>\"],\"<STR>\":[],\"<STR>\":[],\"<STR>\":[],\"<STR>\":[{\"<STR>\":<N>,\"<STR>\":\"<STR>\",\"<STR>\":",
-              "count": 1
-            },
-            {
-              "sig": "xysg 263 {('<STR>', '<STR>'): 51, ('<STR>', '<STR>'): 71, ('<STR>', '<STR>'): 123, ('<STR>', '<STR>'): 18}",
-              "count": 1
-            }
-          ],
-          "runtime_type_attr_key": [
-            {
-              "sig": "Traceback (most recent call last):",
-              "count": 13
-            },
-            {
-              "sig": "File \"<STR>\", line <N>, in wrap_api_call",
-              "count": 4
-            },
-            {
-              "sig": "rc=0",
-              "count": 3
-            },
-            {
-              "sig": "~~~~~~~~~~~^^",
-              "count": 3
-            },
-            {
-              "sig": "File \"<STR>\", line <N>, in send",
-              "count": 3
-            }
-          ],
-          "undef_name_ref": [
-            {
-              "sig": "Traceback (most recent call last):",
-              "count": 7
-            },
-            {
-              "sig": "{\"<STR>\":false,\"<STR>\":\"<STR>\",\"<STR>\":\"<STR>\",\"<STR>\":[\"<STR>\",\"<STR>\",\"<STR>\"],\"<STR>\":[],\"<STR>\":[],\"<STR>\":[],\"<STR>\":[{\"<STR>\":<N>,\"<STR>\":\"<STR>\",\"<STR>\":",
-              "count": 1
-            },
-            {
-              "sig": "radar already running (pid 186791)",
-              "count": 1
-            },
-            {
-              "sig": "index ids 14049",
-              "count": 1
-            },
-            {
-              "sig": "rc 0 out Traceback (most recent call last):",
-              "count": 1
-            }
-          ],
-          "redeclare_const_let": [
-            {
-              "sig": "(node:<N>) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.",
-              "count": 1
-            }
-          ]
-        }
+  "python_windows": {
+    "pre_guard": {
+      "sessions": 5,
+      "calls": 1328,
+      "total_errors": 63,
+      "total_error_rate": 0.04744,
+      "total_error_ci_95": [
+        0.037254,
+        0.060236
+      ],
+      "intrinsic_errors": 15,
+      "intrinsic_error_rate": 0.011295,
+      "intrinsic_error_ci_95": [
+        0.006857,
+        0.018553
+      ],
+      "external_errors": 48,
+      "inline_bash_calls": 872,
+      "inline_bash_raw_syntax_errors": 0,
+      "inline_bash_real_syntax_errors": 0,
+      "inline_bash_real_syntax_rate": 0.0,
+      "categories": {
+        "assertion_or_env": 15,
+        "external_tool_error": 19,
+        "pure_syntax": 9,
+        "runtime_other_exc": 1,
+        "runtime_type_attr_key": 3,
+        "timeout_or_limit": 14,
+        "undef_name_ref": 2
       }
     },
-    "tests": {
-      "intrinsic_error_rate": {
-        "z": -0.3647,
-        "p_value": 0.715353,
-        "relative_risk": 0.9576
+    "post_guard": {
+      "sessions": 5,
+      "calls": 1653,
+      "total_errors": 78,
+      "total_error_rate": 0.047187,
+      "total_error_ci_95": [
+        0.037973,
+        0.058501
+      ],
+      "intrinsic_errors": 17,
+      "intrinsic_error_rate": 0.010284,
+      "intrinsic_error_ci_95": [
+        0.006431,
+        0.016409
+      ],
+      "external_errors": 61,
+      "inline_bash_calls": 943,
+      "inline_bash_raw_syntax_errors": 0,
+      "inline_bash_real_syntax_errors": 0,
+      "inline_bash_real_syntax_rate": 0.0,
+      "categories": {
+        "assertion_or_env": 15,
+        "external_tool_error": 33,
+        "pure_syntax": 9,
+        "runtime_other_exc": 3,
+        "runtime_type_attr_key": 4,
+        "timeout_or_limit": 13,
+        "undef_name_ref": 1
+      }
+    },
+    "combined": {
+      "sessions": 7,
+      "calls": 2981,
+      "total_errors": 141,
+      "total_error_rate": 0.0473,
+      "total_error_ci_95": [
+        0.040245,
+        0.05552
+      ],
+      "intrinsic_errors": 32,
+      "intrinsic_error_rate": 0.010735,
+      "intrinsic_error_ci_95": [
+        0.007614,
+        0.015114
+      ],
+      "external_errors": 109,
+      "inline_bash_calls": 1815,
+      "inline_bash_raw_syntax_errors": 0,
+      "inline_bash_real_syntax_errors": 0,
+      "inline_bash_real_syntax_rate": 0.0,
+      "categories": {
+        "assertion_or_env": 30,
+        "external_tool_error": 52,
+        "pure_syntax": 18,
+        "runtime_other_exc": 4,
+        "runtime_type_attr_key": 7,
+        "timeout_or_limit": 27,
+        "undef_name_ref": 3
+      }
+    }
+  },
+  "autofix_and_shadow": {
+    "live_fast_layer": {
+      "auto_import": 7,
+      "syntax_repair": 0,
+      "heredoc_dedent": 3,
+      "bash_string_guard": 0,
+      "autofix_total": 7,
+      "diag_complete": 0,
+      "learned_pattern": 0
+    },
+    "shadow_memedit": {
+      "total_events": 7,
+      "matched": 0,
+      "applied": 0
+    }
+  },
+  "unfixable_breakdown": {
+    "python_combined": {
+      "external_and_env": 109,
+      "runtime_logic": 11,
+      "residual_syntax_and_name": 21,
+      "total_errors": 141
+    },
+    "python_pre_guard": {
+      "external_and_env": 48,
+      "runtime_logic": 4,
+      "residual_syntax_and_name": 11,
+      "total_errors": 63
+    },
+    "python_post_guard": {
+      "external_and_env": 61,
+      "runtime_logic": 7,
+      "residual_syntax_and_name": 10,
+      "total_errors": 78
+    },
+    "typescript": {
+      "external_and_env": 786,
+      "runtime_logic": 371,
+      "residual_syntax_and_name": 487,
+      "total_errors": 1644
+    }
+  },
+  "errors_avoided_by_python": {
+    "redeclare_const_let": {
+      "expected_at_baseline": 28.67,
+      "observed": 0,
+      "avoided": 28.67,
+      "rate_diff": 0.009619,
+      "rate_diff_ci_95": [
+        0.008646,
+        0.010592
+      ],
+      "avoided_ci_95": [
+        25.77,
+        31.57
+      ]
+    },
+    "syntax_plus_redeclare": {
+      "expected_at_baseline": 34.22,
+      "observed": 18,
+      "avoided": 16.22,
+      "rate_diff": 0.005442,
+      "rate_diff_ci_95": [
+        0.002466,
+        0.008419
+      ],
+      "avoided_ci_95": [
+        7.35,
+        25.1
+      ]
+    },
+    "intrinsic_errors": {
+      "expected_at_baseline": 66.13,
+      "observed": 32,
+      "avoided": 34.13,
+      "rate_diff": 0.011451,
+      "rate_diff_ci_95": [
+        0.007471,
+        0.015431
+      ],
+      "avoided_ci_95": [
+        22.27,
+        46.0
+      ]
+    },
+    "total_errors": {
+      "expected_at_baseline": 126.72,
+      "observed": 141,
+      "avoided": -14.28,
+      "rate_diff": -0.00479,
+      "rate_diff_ci_95": [
+        -0.012672,
+        0.003091
+      ],
+      "avoided_ci_95": [
+        -37.77,
+        9.21
+      ]
+    },
+    "inline_bash_side_effect_pre_guard": {
+      "expected_at_baseline": 0.0,
+      "observed": 0,
+      "avoided": 0.0,
+      "rate_diff": 0.0,
+      "rate_diff_ci_95": [
+        0.0,
+        0.0
+      ],
+      "avoided_ci_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "inline_bash_side_effect_post_guard": {
+      "expected_at_baseline": 0.0,
+      "observed": 0,
+      "avoided": 0.0,
+      "rate_diff": 0.0,
+      "rate_diff_ci_95": [
+        0.0,
+        0.0
+      ],
+      "avoided_ci_95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "significance_tests": {
+    "py_vs_ts_total_error": {
+      "z_test": {
+        "z": 1.2444,
+        "p_value": 0.2133605445,
+        "relative_risk": 1.112691,
+        "significant_05": false,
+        "significant_01": false,
+        "significant_001": false
       },
-      "inline_bash_syntax_error_rate": {
+      "fisher_exact": {
+        "p_two_sided": 0.22213883644731305,
+        "p_less": 0.9003881906512851,
+        "p_greater": 0.11651063443344863
+      }
+    },
+    "py_vs_ts_intrinsic_error": {
+      "z_test": {
+        "z": -4.166,
+        "p_value": 3.09968e-05,
+        "relative_risk": 0.48386,
+        "significant_05": true,
+        "significant_01": true,
+        "significant_001": true
+      },
+      "fisher_exact": {
+        "p_two_sided": 7.0798014331888985e-06,
+        "p_less": 3.894017983299834e-06,
+        "p_greater": 0.9999981907089239
+      }
+    },
+    "py_vs_ts_syntax_plus_redeclare": {
+      "z_test": {
+        "z": -2.7339,
+        "p_value": 0.006259578,
+        "relative_risk": 0.525953,
+        "significant_05": true,
+        "significant_01": true,
+        "significant_001": false
+      },
+      "fisher_exact": {
+        "p_two_sided": 0.004688598082633329,
+        "p_less": 0.0022795589790985567,
+        "p_greater": 0.9988721472090037
+      }
+    },
+    "py_vs_ts_redeclare_const_let": {
+      "z_test": {
+        "z": -5.3789,
+        "p_value": 7.5e-08,
+        "relative_risk": 0.0,
+        "significant_05": true,
+        "significant_01": true,
+        "significant_001": true
+      },
+      "fisher_exact": {
+        "p_two_sided": 1.7287355557172008e-12,
+        "p_less": 8.870054777502934e-13,
+        "p_greater": 1.0
+      }
+    },
+    "py_inline_bash_post_vs_pre_guard": {
+      "z_test": {
         "z": 0.0,
         "p_value": 1.0,
-        "relative_risk": Infinity
+        "relative_risk": 0.0,
+        "significant_05": false,
+        "significant_01": false,
+        "significant_001": false
+      },
+      "fisher_exact": {
+        "p_two_sided": 1.0,
+        "p_less": 1.0,
+        "p_greater": 1.0
       }
+    },
+    "py_inline_bash_post_guard_vs_ts": {
+      "z_test": {
+        "z": 0.0,
+        "p_value": 1.0,
+        "relative_risk": 0.0,
+        "significant_05": false,
+        "significant_01": false,
+        "significant_001": false
+      },
+      "fisher_exact": {
+        "p_two_sided": 1.0,
+        "p_less": 1.0,
+        "p_greater": 1.0
+      }
+    }
+  },
+  "offline_benchmarks": {
+    "bash_guard_replay": {
+      "fixed": 10,
+      "total": 10,
+      "false_positives": 0,
+      "benign_total": 10
+    },
+    "memedit_v2_vs_v1_50q": {
+      "arm3_zero_shot": {
+        "v2": "10/50 (20%)",
+        "v1": "3/50 (6%)"
+      },
+      "arm4_continual_causal": {
+        "v2": "18/50 (36%)",
+        "v1": "15/50 (30%)"
+      },
+      "adversarial_false_positives": "0/10"
+    },
+    "long_context_30k": {
+      "episodes": 108
     }
   }
 }
