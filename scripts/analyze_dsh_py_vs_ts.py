@@ -549,6 +549,15 @@ def analyze_sessions(
             win_key = str(rec.get("window") or rec.get("verify_mode") or "")
             if win_key in shadow_stats["by_window"]:
                 shadow_stats["by_window"][win_key] += 1
+            else:
+                ts_str = str(rec.get("ts") or "")
+                if ts_str:
+                    if ts_str < "2026-12-06T04:53:41+00:00":
+                        shadow_stats["by_window"]["v1_old_verify"] += 1
+                    elif ts_str < "2026-12-06T06:31:46+00:00":
+                        shadow_stats["by_window"]["v2_old_verify"] += 1
+                    else:
+                        shadow_stats["by_window"]["v2_fixed_verify"] += 1
         if infer_vals:
             infer_vals.sort()
             shadow_stats["infer_ms_p50"] = round(infer_vals[len(infer_vals) // 2], 2)

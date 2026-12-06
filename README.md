@@ -47,7 +47,7 @@ An empirical, anonymized comparison of `run_code` tool-use error rates between *
 
 ## 4. Python 相对 TypeScript 避免了多少（含 95% CI）
 
-以 TypeScript 全量报错率为基线，折算到 Python 的 **2,981** 次调用上：
+以 TypeScript 全量报错率为基线，折算到 Python 的 **2,995** 次调用上：
 
 | 指标 | 基线期望报错数 | Python 实测报错数 | 避免的报错数 (`avoided`) | 95% 置信区间 (`avoided_ci_95`) |
 |---|---:|---:|---:|---|
@@ -73,4 +73,4 @@ An empirical, anonymized comparison of `run_code` tool-use error rates between *
 | **Python 内联 Bash Post vs Pre-Guard** | `-3.6315` / `0.000282` | `0.000137` | `0.0000` | **极显著** (`p < 0.001`，`12 -> 0`) |
 | **Python 内联 Bash Post-Guard vs TS** | `-1.1865` / `0.2354` | `0.6472` | `0.0000` | **无显著差异**（`0.00%` vs `0.15%`） |
 
-**混淆因素说明**：Python 样本来自 **7** 个会话（`2,981` 次调用），TypeScript 样本来自 **273** 个会话（`38,674` 次调用），会话数与任务分布存在不均衡，解释总报错率时需结合外部环境报错占比共同解读。
+**混淆因素说明**：Python 样本来自 **7** 个会话（`2,995` 次调用），TypeScript 样本来自 **273** 个会话（`38,674` 次调用），会话数与任务分布存在不均衡，解释总报错率时需结合外部环境报错占比共同解读。

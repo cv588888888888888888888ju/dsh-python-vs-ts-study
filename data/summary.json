@@ -183,9 +183,9 @@
       "infer_ms_p50": 5.07,
       "verify_ms_p50": 0.12,
       "by_window": {
-        "v1_old_verify": 0,
-        "v2_old_verify": 0,
-        "v2_fixed_verify": 0
+        "v1_old_verify": 1,
+        "v2_old_verify": 2,
+        "v2_fixed_verify": 4
       }
     }
   },
