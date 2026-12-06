@@ -11,7 +11,7 @@ dc90d2eb707dd05ffcb750471bd059134531787757c2affaa7b0a8ae706c718d  ./plugin/dsh-p
 00d39d957d45b6248792ed053f23cd84dda5ca1898fd992f1034332990b1db78  ./plugin/dsh-pythonptc/worker/autofix/diag_complete.py
 f6e313ccbe9d9385062fef33c7e911fa41422c2db5bcc7adfcd7c17a9ec84633  ./plugin/dsh-pythonptc/worker/autofix/gate.py
 0a9ba7e83ebae5935dfe8f4781dc7568421b0e7318de1ceb9b47d6552c1066db  ./plugin/dsh-pythonptc/worker/autofix/heredoc_guard.py
-c5881d48123d4f609f0420caa5a0b7f4991167bf2867bd52a1a9c2899fd7b305  ./plugin/dsh-pythonptc/worker/autofix/__init__.py
+100debc33aedf33b5398ab3ab1d34cbd2ca1a430b5456c0ce723568698e4f852  ./plugin/dsh-pythonptc/worker/autofix/__init__.py
 cc65854c372212aae863cf57511891ab4a201e537caf580542628b4ead2344e6  ./plugin/dsh-pythonptc/worker/autofix/pipeline.py
 009e07e98a2a2771c625fbc6a17e487ae596ef0a49da9fe2e84b2c4d688b9126  ./plugin/dsh-pythonptc/worker/autofix/syntax_repair.py
 da9b42b368850ed89eea29c3d4cfcfae9653f011a309543301e47901098abcdd  ./plugin/dsh-pythonptc/worker/fast_layer_bridge.py
