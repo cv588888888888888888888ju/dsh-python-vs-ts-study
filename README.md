@@ -10,10 +10,10 @@ An empirical, anonymized comparison of `run_code` tool-use error rates between *
 
 | 语言 / 窗口 | 会话数 | `run_code` 调用数 | 总报错数 (总报错率 / 95% CI) | 代码固有报错数 (固有报错率 / 95% CI) | 内联 Bash 调用数 (真实语法报错数 / 报错率) |
 |---|---:|---:|---|---|---|
-| **Python (Combined)** | 7 | 2,981 | **141** (`4.73%`, `[4.02%, 5.55%]`) | **32** (`1.07%`, `[0.76%, 1.51%]`) | 1,815 (`0`, `0.00%`) |
-| ↳ Python Pre-Guard | 5 | 1,328 | 63 (`4.74%`, `[3.73%, 6.02%]`) | 15 (`1.13%`, `[0.69%, 1.86%]`) | 872 (`0`, `0.00%`) |
-| ↳ Python Post-Guard | 5 | 1,653 | 78 (`4.72%`, `[3.80%, 5.85%]`) | 17 (`1.03%`, `[0.64%, 1.64%]`) | 943 (`0`, `0.00%`) |
-| **TypeScript (Baseline)** | 273 | 38,674 | **1,644** (`4.25%`, `[4.05%, 4.46%]`) | **858** (`2.22%`, `[2.08%, 2.37%]`) | 28,441 (`0`, `0.00%`) |
+| **Python (Combined)** | 7 | 2,981 | **141** (`4.73%`, `[4.02%, 5.55%]`) | **32** (`1.07%`, `[0.76%, 1.51%]`) | 1,824 (`12`, `0.66%`) |
+| ↳ Python Pre-Guard | 5 | 1,328 | 63 (`4.74%`, `[3.73%, 6.02%]`) | 15 (`1.13%`, `[0.69%, 1.86%]`) | 872 (`12`, `1.38%`) |
+| ↳ Python Post-Guard | 5 | 1,653 | 78 (`4.72%`, `[3.80%, 5.85%]`) | 17 (`1.03%`, `[0.64%, 1.64%]`) | 952 (`0`, `0.00%`) |
+| **TypeScript (Baseline)** | 273 | 38,674 | **1,644** (`4.25%`, `[4.05%, 4.46%]`) | **858** (`2.22%`, `[2.08%, 2.37%]`) | 28,441 (`42`, `0.15%`) |
 
 - **口径说明**：严格以 `data.error` / `msg.isError` / `msg.is_error` 判定 `run_code` 失败（排除 `isError=False` 正常 stdout 中偶现的 `SyntaxError:` 字样），并结合 `tool/ptc-dispatch` (`name == "bash"`) 与中英双语 Bash 语法错检测统计内联 Bash 真实语法报错。
 
@@ -35,11 +35,12 @@ An empirical, anonymized comparison of `run_code` tool-use error rates between *
 ## 3. 我们修正了多少（线上快速层 + 离线回放 + Shadow 实测）
 
 1. **线上确定性快速层 (`live_fast_layer`)**：
-   - `autofix_total`: **7** 次（其中 `auto_import`: **7**、`heredoc_dedent`: **3**、`syntax_repair`: **0**、`bash_string_guard`: **0**）
+   - 全量历史 Python：`autofix_total`: **10** 次（`auto_import`: **7**、`heredoc_dedent`: **3**、`syntax_repair`: **0**、`bash_string_guard`: **0**；`diag_complete`: **8**）
+   - `post_guard` 窗口：`autofix_total`: **6** 次（`auto_import`: **5**、`heredoc_dedent`: **1**；`diag_complete`: **5**）
 2. **离线回放基准 (`bash_guard_replay`)**：
    - **10/10** 修复，**0/10** 良性样本误修。
 3. **Shadow 观测与 `memedit` 基准 (`shadow_memedit` & `memedit_v2_vs_v1_50q`)**：
-   - 线上 Shadow 日志共记录 **7** 条事件（`matched: 0`, `applied: 0`）。
+   - 线上 Shadow 日志共记录 **7** 条事件（`verified_online: 0`, `infer_ms_p50: 5.07 ms`, `verify_ms_p50: 0.12 ms`）。
    - 官方 50 题基准测试：`v2` Zero-Shot **10/50 (20%)** vs `v1` **3/50 (6%)**；严格因果持续学习 **18/50 (36%)** vs `v1` **15/50 (30%)**；对抗样本误触 **0/10**；30K 长上下文 **108** episodes。
 
 ---
@@ -69,7 +70,7 @@ An empirical, anonymized comparison of `run_code` tool-use error rates between *
 | **Python vs TS 代码固有报错率** | `-4.1660` / `3.10e-05` | `7.08e-06` | `0.4839` | **极显著** (`p < 0.001`) |
 | **Python vs TS 语法 + 重声明** | `-2.7339` / `0.0063` | `0.0047` | `0.5260` | **显著** (`p < 0.01`) |
 | **Python vs TS `redeclare_const_let`** | `-5.3789` / `7.50e-08` | `1.73e-12` | `0.0000` | **极显著** (`p < 0.001`) |
-| **Python 内联 Bash Post vs Pre-Guard** | `0.0000` / `1.0000` | `1.0000` | `0.0000` | **无差异**（双窗口均为 `0`） |
-| **Python 内联 Bash Post-Guard vs TS** | `0.0000` / `1.0000` | `1.0000` | `0.0000` | **无差异**（均为 `0`） |
+| **Python 内联 Bash Post vs Pre-Guard** | `-3.6315` / `0.000282` | `0.000137` | `0.0000` | **极显著** (`p < 0.001`，`12 -> 0`) |
+| **Python 内联 Bash Post-Guard vs TS** | `-1.1865` / `0.2354` | `0.6472` | `0.0000` | **无显著差异**（`0.00%` vs `0.15%`） |
 
 **混淆因素说明**：Python 样本来自 **7** 个会话（`2,981` 次调用），TypeScript 样本来自 **273** 个会话（`38,674` 次调用），会话数与任务分布存在不均衡，解释总报错率时需结合外部环境报错占比共同解读。

@@ -1,31 +1,31 @@
 {
   "total_session_files": 730,
-  "generated_at": "2026-12-06T23:06:29.915639+08:00",
+  "generated_at": "2026-12-06T23:16:27.720963+08:00",
   "guard_cutoff_cst": "2026-12-06T11:10:00+08:00",
   "full_corpus": {
     "languages": {
       "python": {
         "sessions": 7,
-        "calls": 2981,
-        "total_errors": 141,
-        "total_error_rate": 0.0473,
+        "calls": 2995,
+        "total_errors": 142,
+        "total_error_rate": 0.047412,
         "total_error_ci_95": [
-          0.040245,
-          0.05552
+          0.040364,
+          0.05562
         ],
         "intrinsic_errors": 32,
-        "intrinsic_error_rate": 0.010735,
+        "intrinsic_error_rate": 0.010684,
         "intrinsic_error_ci_95": [
-          0.007614,
-          0.015114
+          0.007579,
+          0.015044
         ],
-        "external_errors": 109,
-        "inline_bash_calls": 1815,
-        "inline_bash_raw_syntax_errors": 0,
-        "inline_bash_real_syntax_errors": 0,
-        "inline_bash_real_syntax_rate": 0.0,
+        "external_errors": 110,
+        "inline_bash_calls": 1824,
+        "inline_bash_raw_syntax_errors": 14,
+        "inline_bash_real_syntax_errors": 12,
+        "inline_bash_real_syntax_rate": 0.006579,
         "categories": {
-          "assertion_or_env": 30,
+          "assertion_or_env": 31,
           "external_tool_error": 52,
           "pure_syntax": 18,
           "runtime_other_exc": 4,
@@ -51,9 +51,9 @@
         ],
         "external_errors": 786,
         "inline_bash_calls": 28441,
-        "inline_bash_raw_syntax_errors": 0,
-        "inline_bash_real_syntax_errors": 0,
-        "inline_bash_real_syntax_rate": 0.0,
+        "inline_bash_raw_syntax_errors": 43,
+        "inline_bash_real_syntax_errors": 42,
+        "inline_bash_real_syntax_rate": 0.001477,
         "categories": {
           "external_tool_error": 467,
           "pure_syntax": 72,
@@ -84,9 +84,9 @@
       ],
       "external_errors": 48,
       "inline_bash_calls": 872,
-      "inline_bash_raw_syntax_errors": 0,
-      "inline_bash_real_syntax_errors": 0,
-      "inline_bash_real_syntax_rate": 0.0,
+      "inline_bash_raw_syntax_errors": 13,
+      "inline_bash_real_syntax_errors": 12,
+      "inline_bash_real_syntax_rate": 0.013761,
       "categories": {
         "assertion_or_env": 15,
         "external_tool_error": 19,
@@ -99,26 +99,26 @@
     },
     "post_guard": {
       "sessions": 5,
-      "calls": 1653,
-      "total_errors": 78,
-      "total_error_rate": 0.047187,
+      "calls": 1667,
+      "total_errors": 79,
+      "total_error_rate": 0.047391,
       "total_error_ci_95": [
-        0.037973,
-        0.058501
+        0.03819,
+        0.058672
       ],
       "intrinsic_errors": 17,
-      "intrinsic_error_rate": 0.010284,
+      "intrinsic_error_rate": 0.010198,
       "intrinsic_error_ci_95": [
-        0.006431,
-        0.016409
+        0.006377,
+        0.016271
       ],
-      "external_errors": 61,
-      "inline_bash_calls": 943,
-      "inline_bash_raw_syntax_errors": 0,
+      "external_errors": 62,
+      "inline_bash_calls": 952,
+      "inline_bash_raw_syntax_errors": 1,
       "inline_bash_real_syntax_errors": 0,
       "inline_bash_real_syntax_rate": 0.0,
       "categories": {
-        "assertion_or_env": 15,
+        "assertion_or_env": 16,
         "external_tool_error": 33,
         "pure_syntax": 9,
         "runtime_other_exc": 3,
@@ -129,26 +129,26 @@
     },
     "combined": {
       "sessions": 7,
-      "calls": 2981,
-      "total_errors": 141,
-      "total_error_rate": 0.0473,
+      "calls": 2995,
+      "total_errors": 142,
+      "total_error_rate": 0.047412,
       "total_error_ci_95": [
-        0.040245,
-        0.05552
+        0.040364,
+        0.05562
       ],
       "intrinsic_errors": 32,
-      "intrinsic_error_rate": 0.010735,
+      "intrinsic_error_rate": 0.010684,
       "intrinsic_error_ci_95": [
-        0.007614,
-        0.015114
+        0.007579,
+        0.015044
       ],
-      "external_errors": 109,
-      "inline_bash_calls": 1815,
-      "inline_bash_raw_syntax_errors": 0,
-      "inline_bash_real_syntax_errors": 0,
-      "inline_bash_real_syntax_rate": 0.0,
+      "external_errors": 110,
+      "inline_bash_calls": 1824,
+      "inline_bash_raw_syntax_errors": 14,
+      "inline_bash_real_syntax_errors": 12,
+      "inline_bash_real_syntax_rate": 0.006579,
       "categories": {
-        "assertion_or_env": 30,
+        "assertion_or_env": 31,
         "external_tool_error": 52,
         "pure_syntax": 18,
         "runtime_other_exc": 4,
@@ -164,22 +164,37 @@
       "syntax_repair": 0,
       "heredoc_dedent": 3,
       "bash_string_guard": 0,
-      "autofix_total": 7,
-      "diag_complete": 0,
+      "autofix_total": 10,
+      "diag_complete": 8,
+      "learned_pattern": 0
+    },
+    "live_fast_layer_post_guard": {
+      "auto_import": 5,
+      "syntax_repair": 0,
+      "heredoc_dedent": 1,
+      "bash_string_guard": 0,
+      "autofix_total": 6,
+      "diag_complete": 5,
       "learned_pattern": 0
     },
     "shadow_memedit": {
       "total_events": 7,
-      "matched": 0,
-      "applied": 0
+      "verified_online": 0,
+      "infer_ms_p50": 5.07,
+      "verify_ms_p50": 0.12,
+      "by_window": {
+        "v1_old_verify": 0,
+        "v2_old_verify": 0,
+        "v2_fixed_verify": 0
+      }
     }
   },
   "unfixable_breakdown": {
     "python_combined": {
-      "external_and_env": 109,
+      "external_and_env": 110,
       "runtime_logic": 11,
       "residual_syntax_and_name": 21,
-      "total_errors": 141
+      "total_errors": 142
     },
     "python_pre_guard": {
       "external_and_env": 48,
@@ -188,10 +203,10 @@
       "total_errors": 63
     },
     "python_post_guard": {
-      "external_and_env": 61,
+      "external_and_env": 62,
       "runtime_logic": 7,
       "residual_syntax_and_name": 10,
-      "total_errors": 78
+      "total_errors": 79
     },
     "typescript": {
       "external_and_env": 786,
@@ -202,178 +217,178 @@
   },
   "errors_avoided_by_python": {
     "redeclare_const_let": {
-      "expected_at_baseline": 28.67,
+      "expected_at_baseline": 28.81,
       "observed": 0,
-      "avoided": 28.67,
+      "avoided": 28.81,
       "rate_diff": 0.009619,
       "rate_diff_ci_95": [
         0.008646,
         0.010592
       ],
       "avoided_ci_95": [
-        25.77,
-        31.57
+        25.9,
+        31.72
       ]
     },
     "syntax_plus_redeclare": {
-      "expected_at_baseline": 34.22,
+      "expected_at_baseline": 34.38,
       "observed": 18,
-      "avoided": 16.22,
-      "rate_diff": 0.005442,
+      "avoided": 16.38,
+      "rate_diff": 0.005471,
       "rate_diff_ci_95": [
-        0.002466,
-        0.008419
+        0.002506,
+        0.008435
       ],
       "avoided_ci_95": [
-        7.35,
-        25.1
+        7.51,
+        25.26
       ]
     },
     "intrinsic_errors": {
-      "expected_at_baseline": 66.13,
+      "expected_at_baseline": 66.45,
       "observed": 32,
-      "avoided": 34.13,
-      "rate_diff": 0.011451,
+      "avoided": 34.45,
+      "rate_diff": 0.011501,
       "rate_diff_ci_95": [
-        0.007471,
-        0.015431
+        0.007537,
+        0.015465
       ],
       "avoided_ci_95": [
-        22.27,
-        46.0
+        22.57,
+        46.32
       ]
     },
     "total_errors": {
-      "expected_at_baseline": 126.72,
-      "observed": 141,
-      "avoided": -14.28,
-      "rate_diff": -0.00479,
+      "expected_at_baseline": 127.31,
+      "observed": 142,
+      "avoided": -14.69,
+      "rate_diff": -0.004903,
       "rate_diff_ci_95": [
-        -0.012672,
-        0.003091
+        -0.012775,
+        0.002969
       ],
       "avoided_ci_95": [
-        -37.77,
-        9.21
+        -38.26,
+        8.89
       ]
     },
     "inline_bash_side_effect_pre_guard": {
-      "expected_at_baseline": 0.0,
-      "observed": 0,
-      "avoided": 0.0,
-      "rate_diff": 0.0,
+      "expected_at_baseline": 1.29,
+      "observed": 12,
+      "avoided": -10.71,
+      "rate_diff": -0.012285,
       "rate_diff_ci_95": [
-        0.0,
-        0.0
+        -0.02003,
+        -0.004539
       ],
       "avoided_ci_95": [
-        0.0,
-        0.0
+        -17.47,
+        -3.96
       ]
     },
     "inline_bash_side_effect_post_guard": {
-      "expected_at_baseline": 0.0,
+      "expected_at_baseline": 1.41,
       "observed": 0,
-      "avoided": 0.0,
-      "rate_diff": 0.0,
+      "avoided": 1.41,
+      "rate_diff": 0.001477,
       "rate_diff_ci_95": [
-        0.0,
-        0.0
+        0.00103,
+        0.001923
       ],
       "avoided_ci_95": [
-        0.0,
-        0.0
+        0.98,
+        1.83
       ]
     }
   },
   "significance_tests": {
     "py_vs_ts_total_error": {
       "z_test": {
-        "z": 1.2444,
-        "p_value": 0.2133605445,
-        "relative_risk": 1.112691,
+        "z": 1.2763,
+        "p_value": 0.2018448646,
+        "relative_risk": 1.115344,
         "significant_05": false,
         "significant_01": false,
         "significant_001": false
       },
       "fisher_exact": {
-        "p_two_sided": 0.22213883644731305,
-        "p_less": 0.9003881906512851,
-        "p_greater": 0.11651063443344863
+        "p_two_sided": 0.20595803273580673,
+        "p_less": 0.9056877866865312,
+        "p_greater": 0.11051968170167273
       }
     },
     "py_vs_ts_intrinsic_error": {
       "z_test": {
-        "z": -4.166,
-        "p_value": 3.09968e-05,
-        "relative_risk": 0.48386,
+        "z": -4.1941,
+        "p_value": 2.73992e-05,
+        "relative_risk": 0.481598,
         "significant_05": true,
         "significant_01": true,
         "significant_001": true
       },
       "fisher_exact": {
-        "p_two_sided": 7.0798014331888985e-06,
-        "p_less": 3.894017983299834e-06,
-        "p_greater": 0.9999981907089239
+        "p_two_sided": 7.168425903156464e-06,
+        "p_less": 3.333241889016784e-06,
+        "p_greater": 0.9999984582414472
       }
     },
     "py_vs_ts_syntax_plus_redeclare": {
       "z_test": {
-        "z": -2.7339,
-        "p_value": 0.006259578,
-        "relative_risk": 0.525953,
+        "z": -2.7545,
+        "p_value": 0.005878487,
+        "relative_risk": 0.523494,
         "significant_05": true,
         "significant_01": true,
         "significant_001": false
       },
       "fisher_exact": {
-        "p_two_sided": 0.004688598082633329,
-        "p_less": 0.0022795589790985567,
-        "p_greater": 0.9988721472090037
+        "p_two_sided": 0.00474091871467543,
+        "p_less": 0.0021132987417801837,
+        "p_greater": 0.9989588964463672
       }
     },
     "py_vs_ts_redeclare_const_let": {
       "z_test": {
-        "z": -5.3789,
-        "p_value": 7.5e-08,
+        "z": -5.3915,
+        "p_value": 6.99e-08,
         "relative_risk": 0.0,
         "significant_05": true,
         "significant_01": true,
         "significant_001": true
       },
       "fisher_exact": {
-        "p_two_sided": 1.7287355557172008e-12,
-        "p_less": 8.870054777502934e-13,
+        "p_two_sided": 1.8094277640424774e-12,
+        "p_less": 7.823367198847423e-13,
         "p_greater": 1.0
       }
     },
     "py_inline_bash_post_vs_pre_guard": {
       "z_test": {
-        "z": 0.0,
-        "p_value": 1.0,
+        "z": -3.6315,
+        "p_value": 0.0002817958,
         "relative_risk": 0.0,
-        "significant_05": false,
-        "significant_01": false,
-        "significant_001": false
+        "significant_05": true,
+        "significant_01": true,
+        "significant_001": true
       },
       "fisher_exact": {
-        "p_two_sided": 1.0,
-        "p_less": 1.0,
+        "p_two_sided": 0.0001369718028017776,
+        "p_less": 0.0001369718028017776,
         "p_greater": 1.0
       }
     },
     "py_inline_bash_post_guard_vs_ts": {
       "z_test": {
-        "z": 0.0,
-        "p_value": 1.0,
+        "z": -1.1865,
+        "p_value": 0.2354103969,
         "relative_risk": 0.0,
         "significant_05": false,
         "significant_01": false,
         "significant_001": false
       },
       "fisher_exact": {
-        "p_two_sided": 1.0,
-        "p_less": 1.0,
+        "p_two_sided": 0.6471570338409156,
+        "p_less": 0.2506187534752675,
         "p_greater": 1.0
       }
     }

@@ -18,8 +18,8 @@ All metrics in [`data/summary.json`](data/summary.json) were produced by [`scrip
 
 ## 3. Autofix, Shadow & Offline Benchmarks
 
-- **Live Fast Layer**: `autofix_total = 7` (`auto_import = 7`, `heredoc_dedent = 3`).
-- **Shadow Memedit**: `7` events recorded (`matched = 0`, `applied = 0`).
+- **Live Fast Layer**: `autofix_total = 10` (`auto_import = 7`, `heredoc_dedent = 3`, `diag_complete = 8`); `post_guard` window: `autofix_total = 6` (`auto_import = 5`, `heredoc_dedent = 1`, `diag_complete = 5`).
+- **Shadow Memedit**: `7` events recorded (`verified_online = 0`, `infer_ms_p50 = 5.07`, `verify_ms_p50 = 0.12`).
 - **Offline Replay & Benchmarks**:
   - `bash_guard_replay`: `10/10` fixed, `0/10` false positives.
   - `memedit_v2_vs_v1_50q`: Arm3 Zero-Shot `10/50 (20%)` vs `3/50 (6%)`; Arm4 Continual Causal `18/50 (36%)` vs `15/50 (30%)`; adversarial false positives `0/10`; 30K long-context `108` episodes.

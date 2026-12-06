@@ -222,7 +222,7 @@ def has_inline_bash(code: str) -> bool:
 
 
 def is_inline_bash_syntax_error(err_text: str) -> bool:
-    """Bilingual detection of Bash syntax errors."""
+    """Bilingual detection of Bash syntax errors (including heredoc EOF)."""
     low = err_text.lower()
     return any(
         tok in low
@@ -231,12 +231,29 @@ def is_inline_bash_syntax_error(err_text: str) -> bool:
             "unexpected eof while looking for matching",
             "syntax error: unexpected end of file",
             "bad substitution",
+            "here-document at line",
+            "delimited by end-of-file",
             "语法错误",
             "未预期的记号",
             "寻找匹配的",
             "未预期的文件结束符",
+            "立即文档",
+            "被文件结束符分隔",
         )
     )
+
+
+def _extract_bash_stderr_lines(text: str) -> str:
+    """Extract [stderr] section or bash:/sh: error lines to avoid matching stdout."""
+    if "[stderr]" in text:
+        return text.split("[stderr]", 1)[1]
+    lines = [ln for ln in text.splitlines() if re.match(r"^\s*(?:bash|sh):", ln)]
+    return "\n".join(lines)
+
+
+def _is_disk_sh_file_error(stderr_text: str) -> bool:
+    """Return True if the error points to a disk .sh script rather than inline -c."""
+    return bool(re.search(r"\b[A-Za-z0-9_./-]+\.sh:\s*(?:line|行)\s*\d+", stderr_text))
 
 
 def is_disk_bash_n_check(cmd: str) -> bool:
@@ -342,6 +359,15 @@ def analyze_sessions(
         "diag_complete": 0,
         "learned_pattern": 0,
     }
+    autofix_post_guard = {
+        "auto_import": 0,
+        "syntax_repair": 0,
+        "heredoc_dedent": 0,
+        "bash_string_guard": 0,
+        "autofix_total": 0,
+        "diag_complete": 0,
+        "learned_pattern": 0,
+    }
 
     for path in session_files:
         text = decompress_zstd(path)
@@ -423,20 +449,28 @@ def analyze_sessions(
                 combined_err = "\n".join(p for p in (err_msg, out_text) if p)
 
                 # Autofix tags in output
-                if "[VeriCC:autofix]" in out_text:
-                    autofix_counts["autofix_total"] += 1
-                if "[VeriCC:auto-import]" in out_text:
-                    autofix_counts["auto_import"] += 1
-                if "[VeriCC:syntax-repair]" in out_text:
-                    autofix_counts["syntax_repair"] += 1
-                if "[VeriCC:heredoc-dedent]" in out_text:
-                    autofix_counts["heredoc_dedent"] += 1
-                if "[VeriCC:bash-string-guard]" in out_text:
-                    autofix_counts["bash_string_guard"] += 1
-                if "[VeriCC:diag-complete]" in out_text:
-                    autofix_counts["diag_complete"] += 1
-                if "[VeriCC:learned-pattern]" in out_text:
-                    autofix_counts["learned_pattern"] += 1
+                tag_targets = [autofix_counts]
+                if lang == "python" and ts_ms >= guard_cutoff_ms:
+                    tag_targets.append(autofix_post_guard)
+                for tgt in tag_targets:
+                    if "[VeriCC:auto-import]" in out_text:
+                        tgt["auto_import"] += 1
+                    if "[VeriCC:syntax-repair]" in out_text:
+                        tgt["syntax_repair"] += 1
+                    if "[VeriCC:heredoc-dedent]" in out_text:
+                        tgt["heredoc_dedent"] += 1
+                    if "[VeriCC:bash-string-guard]" in out_text:
+                        tgt["bash_string_guard"] += 1
+                    if "[VeriCC:complete]" in out_text or "[VeriCC:diag-complete]" in out_text:
+                        tgt["diag_complete"] += 1
+                    if "[VeriCC:learned-pattern]" in out_text:
+                        tgt["learned_pattern"] += 1
+                    tgt["autofix_total"] = (
+                        tgt["auto_import"]
+                        + tgt["syntax_repair"]
+                        + tgt["heredoc_dedent"]
+                        + tgt["bash_string_guard"]
+                    )
 
                 # Determine target buckets
                 targets = [lang_buckets[lang]]
@@ -451,9 +485,10 @@ def analyze_sessions(
                 real_bash_syn = False
                 if dispatches:
                     for d in dispatches:
-                        if d["is_error"] and is_inline_bash_syntax_error(d["text"]):
+                        stderr_part = _extract_bash_stderr_lines(d["text"])
+                        if stderr_part and is_inline_bash_syntax_error(stderr_part):
                             raw_bash_syn = True
-                            if not is_disk_bash_n_check(d["cmd"]):
+                            if not is_disk_bash_n_check(d["cmd"]) and not _is_disk_sh_file_error(stderr_part):
                                 real_bash_syn = True
                 elif ib_call and is_err and is_inline_bash_syntax_error(combined_err):
                     raw_bash_syn = True
@@ -483,8 +518,20 @@ def analyze_sessions(
     post_fin = _finalize_bucket(py_windows["post_guard"])
 
     # Shadow memedit log
-    shadow_stats = {"total_events": 0, "matched": 0, "applied": 0}
+    shadow_stats: dict[str, Any] = {
+        "total_events": 0,
+        "verified_online": 0,
+        "infer_ms_p50": 0.0,
+        "verify_ms_p50": 0.0,
+        "by_window": {
+            "v1_old_verify": 0,
+            "v2_old_verify": 0,
+            "v2_fixed_verify": 0,
+        },
+    }
     if shadow_log_path and shadow_log_path.is_file():
+        infer_vals: list[float] = []
+        verify_vals: list[float] = []
         for ln in shadow_log_path.read_text(encoding="utf-8", errors="replace").splitlines():
             if not ln.strip():
                 continue
@@ -493,10 +540,21 @@ def analyze_sessions(
                 rec = json.loads(ln)
             except json.JSONDecodeError:
                 continue
-            if rec.get("matched") or rec.get("hit"):
-                shadow_stats["matched"] += 1
-            if rec.get("applied"):
-                shadow_stats["applied"] += 1
+            if rec.get("verified"):
+                shadow_stats["verified_online"] += 1
+            if isinstance(rec.get("infer_ms"), (int, float)):
+                infer_vals.append(float(rec["infer_ms"]))
+            if isinstance(rec.get("verify_ms"), (int, float)):
+                verify_vals.append(float(rec["verify_ms"]))
+            win_key = str(rec.get("window") or rec.get("verify_mode") or "")
+            if win_key in shadow_stats["by_window"]:
+                shadow_stats["by_window"][win_key] += 1
+        if infer_vals:
+            infer_vals.sort()
+            shadow_stats["infer_ms_p50"] = round(infer_vals[len(infer_vals) // 2], 2)
+        if verify_vals:
+            verify_vals.sort()
+            shadow_stats["verify_ms_p50"] = round(verify_vals[len(verify_vals) // 2], 2)
 
     py_syn_redec = (
         py_fin["categories"].get("pure_syntax", 0)
@@ -533,6 +591,7 @@ def analyze_sessions(
         },
         "autofix_and_shadow": {
             "live_fast_layer": autofix_counts,
+            "live_fast_layer_post_guard": autofix_post_guard,
             "shadow_memedit": shadow_stats,
         },
         "unfixable_breakdown": {
