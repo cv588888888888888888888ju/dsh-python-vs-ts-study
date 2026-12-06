@@ -7,7 +7,7 @@ All metrics in [`data/summary.json`](data/summary.json) were produced by [`scrip
 - **Error Detection**: `run_code` failures are determined strictly from `data.error`, `msg.isError`, or `msg.is_error`. Normal `stdout` (`isError=False`) containing substrings such as `SyntaxError:` is never misclassified as an error.
 - **Inline Bash Detection**: Covers `tools.bash(`, `bash -c`, `sh -c`, `subprocess.(run|Popen|check_output)`, `execSync`, and `spawnSync`, plus `tool/ptc-dispatch` (`name == "bash"`) with bilingual (EN/ZH) Bash syntax error matching and `bash -n` / `sh -n` disk-check filtering.
 - **Conservation**:
-  - Python Combined (`2,981` calls, `7` sessions): `total_errors = 141` (`intrinsic = 32` + `external = 109`); `pre_guard (1,328 calls, 63 errors)` + `post_guard (1,653 calls, 78 errors)` = `2,981` calls, `141` errors.
+  - Python Combined (`2,995` calls, `7` sessions): `total_errors = 141` (`intrinsic = 32` + `external = 109`); `pre_guard (1,328 calls, 63 errors)` + `post_guard (1,667 calls, 78 errors)` = `2,995` calls, `141` errors.
   - TypeScript (`38,674` calls, `273` sessions): `total_errors = 1,644` (`intrinsic = 858` + `external = 786`; `redeclare_const_let = 372`).
 
 ## 2. Statistical Methods
