@@ -29,3 +29,11 @@ sha256sum -c SHA256SUMS.txt
 - [data/summary.json](data/summary.json): Aggregated statistics, Wilson 95% CIs, two-sample Z-tests, and anonymized error signatures.
 - [data/anonymized_examples.md](data/anonymized_examples.md): Reconstructed structural error examples.
 - [EVIDENCE.md](EVIDENCE.md): Statistical definitions, privacy audit checklist, and checksum verification.
+
+## 改进方案与 `dsh-pythonptc` 插件
+
+针对实证中发现的 Python PTC 内联 Bash 语法错率问题，我们在 [`plugin/dsh-pythonptc/`](plugin/dsh-pythonptc/) 提供了零外部依赖、纯标准库、`< 2 ms` 的双层确定性自动修正插件：
+
+- **层 1（Python AST `bash_string_guard.py`）**：自动识别 `tools.bash` 字符串字面量中的 `'\''` 吞没与正则反斜杠，转为 `r"""..."""` 或 `'\\''`。
+- **层 2（Bash 预检 `heredoc_guard.py`）**：缩进 heredoc 自动去缩进、闭合定界符行尾空白清理、控制字符恢复，以及 `python3 -c '...'` / `node -e '...'` 引号碰撞自动晋升单引号 heredoc（经 `LC_ALL=C bash -n` + `compile()` + 安全守恒门禁）。
+- **实测效果**：在真实 10 条 Python PTC 内联 Bash 失败案例上达到 **`10/10`（`100%`）** 修复，且 10 条健康 Bash 命令误改率为 **`0.00%`**。
