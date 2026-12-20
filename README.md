@@ -1,5 +1,7 @@
 # DSH Python vs TypeScript Tool-Use Empirical Study
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+
 An empirical, anonymized comparison of `run_code` tool-use error rates between **Python** and **TypeScript** across **730** real DSH sessions (`session.v4.jsonl.zstd`), including **11+ hours** of post-guard production telemetry after the `bash_string_guard` + upgraded `heredoc_guard` rollout (`2026-12-06T11:10:00+08:00`).
 
 > All numbers below are generated directly from [`data/summary.json`](data/summary.json) by [`scripts/analyze_dsh_py_vs_ts.py`](scripts/analyze_dsh_py_vs_ts.py) with strict RFC 8259 JSON, zero raw stdout signatures, and zero PII.
@@ -74,3 +76,7 @@ An empirical, anonymized comparison of `run_code` tool-use error rates between *
 | **Python 内联 Bash Post-Guard vs TS** | `-1.1865` / `0.2354` | `0.6472` | `0.0000` | **无显著差异**（`0.00%` vs `0.15%`） |
 
 **混淆因素说明**：Python 样本来自 **7** 个会话（`2,995` 次调用），TypeScript 样本来自 **273** 个会话（`38,674` 次调用），会话数与任务分布存在不均衡，解释总报错率时需结合外部环境报错占比共同解读。
+
+## License
+
+This project is licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE).
